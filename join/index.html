@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Join a family on Joyful</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Georgia,serif;max-width:720px;margin:0 auto;padding:32px 20px 64px;line-height:1.6;color:#2b2b2b;background:#fbf7ef}h1{font-family:Georgia,serif;font-size:2.2rem;margin-bottom:.2rem}h2{font-family:Georgia,serif;margin-top:2rem}a{color:#2f6b4f}nav a{margin-right:16px}.muted{color:#6b6b6b;font-size:.95rem}.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:2rem;font-weight:700;letter-spacing:.18em;background:#fff;border:1.5px solid #cfe0d2;border-radius:8px;padding:12px 18px;display:inline-block;margin:.4rem 0 1rem}.btn{display:block;max-width:320px;text-align:center;text-decoration:none;font-family:Georgia,serif;font-size:1.1rem;padding:14px 20px;border-radius:10px;margin:10px 0;background:#14382a;color:#fff;box-shadow:0 2px 0 #0a2218}.btn.second{background:#fff;color:#14382a;border:1.5px solid #14382a;box-shadow:none}</style></head>
+<body><nav><a href="/joyful-support/">Support</a><a href="/joyful-support/privacy/">Privacy Policy</a><a href="/joyful-support/terms/">Terms of Use</a></nav>
+<h1>Joyful</h1><p><em>Five things you love, every day.</em></p>
+
+<div id="invited" hidden>
+<p>You've been invited to share days with a family on Joyful. Your family code is:</p>
+<p><span class="code" id="code"></span></p>
+<a class="btn" id="open" href="#">Open in Joyful</a>
+<a class="btn second" href="https://apps.apple.com/app/id6846378404">Get Joyful on the App Store</a>
+<h2>If nothing happened</h2>
+<p><strong>Just installed Joyful?</strong> Come back here and tap <em>Open in Joyful</em> again. Links can't carry the code through the App Store, so the first tap after installing is what brings it over.</p>
+<p><strong>Or type it in.</strong> Open Joyful, go to the Family tab, sign in, choose <em>Join with a code</em> and type <span id="codeAgain"></span>. That works on any iPhone or iPad.</p>
+</div>
+
+<div id="nocode" hidden>
+<p>This link is missing its family code.</p>
+<p>Ask whoever invited you to send the link again, or to tell you their six-character family code. In Joyful, go to the Family tab, choose <em>Join with a code</em> and type it in.</p>
+<a class="btn second" href="https://apps.apple.com/app/id6846378404">Get Joyful on the App Store</a>
+</div>
+
+<p class="muted">Joyful is a family scrapbook for iPhone and iPad. Questions? Email <a href="mailto:nick.may11@yahoo.com">nick.may11@yahoo.com</a>.</p>
+
+<script>
+(function () {
+  // Only letters and digits ever reach the page or the app link, so nothing from the
+  // address bar can be turned into markup or into a different link.
+  var written = new URLSearchParams(window.location.search).get('code') || '';
+  var code = written.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
+
+  if (code.length < 4) {
+    document.getElementById('nocode').hidden = false;
+    return;
+  }
+
+  var appLink = 'joyful://join?code=' + encodeURIComponent(code);
+  document.getElementById('code').textContent = code;
+  document.getElementById('codeAgain').textContent = code;
+  document.getElementById('open').href = appLink;
+  document.getElementById('invited').hidden = false;
+
+  // With Joyful installed, the app opens on its own. Without it, the browser says it
+  // can't open the link and this page stays put, with the App Store a tap away.
+  var isApple = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+  if (isApple) {
+    window.setTimeout(function () { window.location.href = appLink; }, 400);
+  }
+})();
+</script>
+</body></html>
