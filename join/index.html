@@ -13,9 +13,19 @@
 <p><strong>Or type it in.</strong> Open Joyful, go to the Family tab, sign in, choose <em>Join with a code</em> and type <span id="codeAgain"></span>. That works on any iPhone or iPad.</p>
 </div>
 
+<div id="invitedFriend" hidden>
+<p>You've been invited to be friends on Joyful. You'll each see the other's daily list. Your friend code is:</p>
+<p><span class="code" id="friendCode"></span></p>
+<a class="btn" id="openFriend" href="#">Open in Joyful</a>
+<a class="btn second" href="https://apps.apple.com/app/id6846378404">Get Joyful on the App Store</a>
+<h2>If nothing happened</h2>
+<p><strong>Just installed Joyful?</strong> Come back here and tap <em>Open in Joyful</em> again. Links can't carry the code through the App Store, so the first tap after installing is what brings it over.</p>
+<p><strong>Or type it in.</strong> Open Joyful, go to Book, choose <em>Feed</em>, tap <em>Add Friend</em> and type <span id="friendCodeAgain"></span>. Becoming friends still takes a tap.</p>
+</div>
+
 <div id="nocode" hidden>
-<p>This link is missing its family code.</p>
-<p>Ask whoever invited you to send the link again, or to tell you their six-character family code. In Joyful, go to the Family tab, choose <em>Join with a code</em> and type it in.</p>
+<p>This link is missing its code.</p>
+<p>Ask whoever invited you to send the link again. A family code is six characters, typed on the Family tab under Join with a code. A friend code is eight characters, typed in Book, under Feed, then Add Friend.</p>
 <a class="btn second" href="https://apps.apple.com/app/id6846378404">Get Joyful on the App Store</a>
 </div>
 
@@ -25,19 +35,28 @@
 (function () {
   // Only letters and digits ever reach the page or the app link, so nothing from the
   // address bar can be turned into markup or into a different link.
-  var written = new URLSearchParams(window.location.search).get('code') || '';
+  var params = new URLSearchParams(window.location.search);
+  var written = params.get('code') || '';
   var code = written.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
+  var isFriend = (params.get('kind') || '').toLowerCase() === 'friend';
 
   if (code.length < 4) {
     document.getElementById('nocode').hidden = false;
     return;
   }
 
-  var appLink = 'joyful://join?code=' + encodeURIComponent(code);
-  document.getElementById('code').textContent = code;
-  document.getElementById('codeAgain').textContent = code;
-  document.getElementById('open').href = appLink;
-  document.getElementById('invited').hidden = false;
+  var appLink = (isFriend ? 'joyful://friend?code=' : 'joyful://join?code=') + encodeURIComponent(code);
+  if (isFriend) {
+    document.getElementById('friendCode').textContent = code;
+    document.getElementById('friendCodeAgain').textContent = code;
+    document.getElementById('openFriend').href = appLink;
+    document.getElementById('invitedFriend').hidden = false;
+  } else {
+    document.getElementById('code').textContent = code;
+    document.getElementById('codeAgain').textContent = code;
+    document.getElementById('open').href = appLink;
+    document.getElementById('invited').hidden = false;
+  }
 
   // With Joyful installed, the app opens on its own. Without it, the browser says it
   // can't open the link and this page stays put, with the App Store a tap away.
